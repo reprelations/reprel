@@ -1,0 +1,555 @@
+<title>Republic Relations</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Bellefair&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..900&display=swap">
+<style>
+/* Layout: fixed full-viewport stage, scroll length drives a scrubbed timeline of 8 scenes. */
+:root{
+  --red:#e60005;
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --ink-soft:rgba(255,255,255,.62);
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"Archivo",system-ui,sans-serif;
+  --logo:"Bellefair",Georgia,serif;
+  color-scheme:dark;
+}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--black);color:var(--white);overflow-x:hidden;font-family:var(--sans)}
+#spacer{height:1000vh}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#fx{position:absolute;inset:0;display:block}
+.scene{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;pointer-events:none;text-align:center;
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ———— S0 intro ———— */
+#s0 .mark{font-family:var(--logo);font-size:clamp(17px,2.6vw,26px);letter-spacing:.42em;text-indent:.42em;color:var(--white)}
+#s0 .hint{position:absolute;bottom:calc(7% + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+#s0 .hint span{font:300 11px/1 var(--sans);letter-spacing:.34em;text-indent:.34em;color:var(--ink-soft);text-transform:uppercase}
+#s0 .hint i{width:1px;height:34px;background:var(--red);transform-origin:top;animation:drop 1.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drop{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}46%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ———— S1 captions under the particle words ———— */
+.cap{position:absolute;bottom:17%;left:0;right:0;font:300 clamp(10px,1.4vw,13px)/1 var(--sans);letter-spacing:.3em;text-indent:.3em;color:var(--ink-soft);text-transform:uppercase}
+
+/* ———— S2 futurist bands ———— */
+#s2{justify-content:flex-start}
+.band{position:absolute;left:-14vw;right:-14vw;overflow:hidden;transform:rotate(-7deg)}
+.tape{display:inline-flex;white-space:nowrap;will-change:transform;animation:race var(--d,16s) linear infinite}
+.band.rev .tape{animation-direction:reverse}
+.tape b{font:italic 900 clamp(44px,8.5vw,118px)/1.06 var(--serif);text-transform:uppercase;letter-spacing:.01em;padding-right:.35em;font-weight:900}
+.band.solid{background:var(--red)}
+.band.solid b{color:var(--white)}
+.band.ghost b{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.band.inked b{color:var(--red)}
+@keyframes race{to{transform:translateX(-50%)}}
+
+/* ———— S3 Wille zur Wirkung ———— */
+#s3 .line{font:900 clamp(66px,15.5vw,224px)/.88 var(--serif);letter-spacing:-.03em;will-change:transform,opacity}
+#s3 .l1{color:var(--white);transform:translateX(-6vw) rotate(-2deg)}
+#s3 .l2{font:italic 500 clamp(26px,4.2vw,58px)/1.1 var(--serif);color:var(--ink-soft);margin:.3em 0;transform:rotate(-2deg)}
+#s3 .l3{color:var(--red);transform:translateX(6vw) rotate(-2deg)}
+
+/* ———— S4 aphorism + star ———— */
+#s4{color:#141414;justify-content:flex-end;padding-bottom:14vh}
+#s4 q{font:italic 400 clamp(21px,3vw,37px)/1.5 var(--serif);max-width:21em;quotes:"»" "«";color:#141414;text-wrap:balance}
+#s4 cite{margin-top:2.2em;font:300 clamp(10px,1.3vw,12px)/1.7 var(--sans);letter-spacing:.3em;text-indent:.3em;font-style:normal;color:#6b6762;text-transform:uppercase}
+
+/* ———— S5 collision ———— */
+#s5 .collide{position:absolute;top:50%;left:50%;font:900 clamp(52px,12.5vw,186px)/.9 var(--serif);letter-spacing:-.025em;white-space:nowrap;mix-blend-mode:multiply;will-change:transform}
+#wA{color:var(--black)}
+#wB{color:var(--red)}
+#s5 .cap{color:#6b6762}
+
+/* ———— S6 finale on red ———— */
+#s6 .bubble{background:var(--black);color:var(--white);padding:1.5em 2em 1.3em;position:relative;will-change:transform}
+#s6 .bubble p{margin:0;font-family:var(--logo);font-size:clamp(21px,3.6vw,38px);line-height:1.32;letter-spacing:.34em;margin-right:-.34em}
+#s6 .bubble::after{content:"";position:absolute;top:100%;left:60%;border:16px solid transparent;border-top-color:var(--black);border-left-width:12px;border-right-width:12px}
+#s6 .tag{margin-top:3.4em;font:300 clamp(10px,1.4vw,13px)/1 var(--sans);letter-spacing:.32em;text-indent:.32em;color:var(--black);text-transform:uppercase;will-change:opacity}
+#s6 .cta{margin-top:1.4em;font:italic 600 clamp(30px,4.6vw,54px)/1.2 var(--serif);color:var(--black);will-change:transform,opacity}
+#s6 .foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:2.4em;font:300 10.5px/1 var(--sans);letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--black);opacity:0}
+#s6 .foot a{color:var(--black);text-decoration:none;border-bottom:1px solid rgba(10,10,10,.5);padding-bottom:3px;pointer-events:auto;transition:color .2s,border-color .2s}
+#s6 .foot a:hover{color:var(--white);border-color:var(--white)}
+
+/* ———— red wipe ———— */
+#wipe{position:absolute;left:-30%;right:-30%;top:-30%;bottom:-30%;background:var(--red);transform:rotate(-8deg) translateY(140%);will-change:transform;z-index:5}
+
+/* ———— progress rail ———— */
+#rail{position:absolute;top:50%;right:calc(12px + env(safe-area-inset-right,0px));height:38vh;width:14px;transform:translateY(-50%);z-index:6;--railc:#ffffff}
+#rail .axis{position:absolute;top:0;bottom:0;right:6px;width:1px;background:var(--railc);opacity:.35}
+#rail .tick{position:absolute;right:3px;width:7px;height:1px;background:var(--railc);opacity:.7}
+#rail .dot{position:absolute;right:2.5px;width:8px;height:8px;background:var(--railc);transform:translateY(-4px)}
+
+@media (max-width:700px){
+  #rail{display:none}
+  #s4{padding-bottom:10vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .tape{animation:none}
+  #s0 .hint i{animation:none;transform:scaleY(1)}
+}
+</style>
+
+<p class="sr">Republic Relations — Agentur für Kampagne. Ein kinetisches Manifest: Aus Chaos wird Gestalt. Haltung, Tempo, Wucht, Präzision. Wille zur Wirkung. »Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.« — Friedrich Nietzsche. Strategie und Kreation: beides, immer. Sprechen wir. <a href="impressum.html">Impressum</a></p>
+
+<div id="spacer"></div>
+<div id="stage" aria-hidden="true">
+  <canvas id="fx"></canvas>
+
+  <section class="scene" id="s0">
+    <div class="mark">REPUBLIC&nbsp;RELATIONS</div>
+    <div class="hint"><span>Bitte bewegen</span><i></i></div>
+  </section>
+
+  <section class="scene" id="s1">
+    <div class="cap" id="cap1">Was wir vorfinden.</div>
+    <div class="cap" id="cap2">Was wir daraus machen.</div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="band ghost" style="top:14%;--d:17s"><div class="tape"><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b></div></div>
+    <div class="band solid rev" style="top:36%;--d:12s"><div class="tape"><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b></div></div>
+    <div class="band inked" style="top:58%;--d:21s"><div class="tape"><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b></div></div>
+    <div class="band ghost rev" style="top:80%;--d:14s"><div class="tape"><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b><b>Haltung · Tempo · Wucht · Präzision · Rhythmus · Resonanz · Zuspitzung · Klarheit · </b></div></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="line l1" id="w1">WILLE</div>
+    <div class="line l2" id="w2">zur</div>
+    <div class="line l3" id="w3">WIRKUNG</div>
+  </section>
+
+  <section class="scene" id="s4">
+    <q>Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.</q>
+    <cite>Friedrich Nietzsche&nbsp;·&nbsp;Also sprach Zarathustra</cite>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="collide" id="wA">STRATEGIE</div>
+    <div class="collide" id="wB">KREATION</div>
+    <div class="cap" id="cap3">Beides. Immer.</div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="bubble" id="bubble"><p>REPUBLIC<br>RELATIONS</p></div>
+    <div class="tag" id="tag">Agentur für Kampagne</div>
+    <div class="cta" id="cta">Sprechen wir.</div>
+    <div class="foot" id="foot"><span>© Republic Relations</span><a href="impressum.html">Impressum</a></div>
+  </section>
+
+  <div id="wipe"></div>
+
+  <div id="rail">
+    <div class="axis"></div>
+    <div class="dot" id="raildot"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var stage = document.getElementById("stage");
+var spacer = document.getElementById("spacer");
+var canvas = document.getElementById("fx");
+var ctx = canvas.getContext("2d");
+if(!ctx){ return; }
+
+/* ---------- helpers ---------- */
+function clamp(v,a,b){ return v<a?a:v>b?b:v; }
+function lerp(a,b,k){ return a+(b-a)*k; }
+function seg(t,a,b){ return clamp((t-a)/(b-a),0,1); }
+function ease(k){ return k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2; }
+function easeOut(k){ return 1-Math.pow(1-k,3); }
+function easeBack(k){ var c=1.70158; return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2); }
+
+/* ---------- viewport ---------- */
+var W=0,H=0,DPR=1,MOBILE=false;
+function sizeCanvas(){
+  var prevW=W;
+  W = innerWidth; H = innerHeight;
+  MOBILE = W < 700;
+  DPR = Math.min(devicePixelRatio||1, MOBILE?1.5:2);
+  canvas.width = Math.max(1,Math.round(W*DPR));
+  canvas.height = Math.max(1,Math.round(H*DPR));
+  canvas.style.width = W+"px";
+  canvas.style.height = H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(prevW<50 && W>=50 && typeof parts!=="undefined"){  // page booted while hidden: re-scatter
+    for(var i=0;i<parts.length;i++){ parts[i].x=Math.random()*W; parts[i].y=Math.random()*H; }
+  }
+}
+sizeCanvas();
+
+/* ---------- particles ---------- */
+var N = MOBILE ? 1500 : 2900;
+var parts = [];
+var PAL_DARK = ["#e60005","#ff2a22","#ff6659","#ffffff","#e60005","#ff2a22"];
+var PAL_WORD = ["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#e60005"];
+var PAL_LIGHT= ["#0a0a0a","#0a0a0a","#0a0a0a","#0a0a0a","#e60005","#0a0a0a"];
+var PAL_FIN  = ["#ffffff","#ffffff","#ffd9d7","#ffffff","#ffffff","#ffffff"];
+for(var i=0;i<N;i++){
+  var a = Math.random()*Math.PI*2;
+  parts.push({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: Math.cos(a)*.4, vy: Math.sin(a)*.4,
+    ci: i%6,
+    sz: 1.4 + (i%3)*.6,
+    jx: (Math.random()*2-1), jy: (Math.random()*2-1),   // fixed jitter dir
+    sw: (Math.random()*2-1),                            // swirl bias during morph
+    ph: Math.random()*Math.PI*2                         // breathing phase
+  });
+}
+
+/* ---------- shape sampling ---------- */
+var off = document.createElement("canvas");
+var octx = off.getContext("2d",{willReadFrequently:true});
+var ptsChaos=null, ptsGestalt=null, starPts=null, fontsReady=false;
+
+function sampleShape(draw, pool){
+  var sw = Math.min(W,1500), sh = Math.min(H,900);
+  if(sw<50 || sh<50) return null;
+  off.width=sw; off.height=sh;
+  octx.clearRect(0,0,sw,sh);
+  octx.fillStyle="#fff";
+  draw(octx, sw, sh);
+  var data = octx.getImageData(0,0,sw,sh).data;
+  var step = 2, pts;
+  do{
+    pts = [];
+    for(var y=0;y<sh;y+=step){
+      for(var x=0;x<sw;x+=step){
+        if(data[(y*sw+x)*4+3]>120) pts.push([x + (W-sw)/2, y + (H-sh)/2]);
+      }
+    }
+    step++;
+  } while(pts.length > pool*1.1 && step < 14);
+  for(var k=pts.length-1;k>0;k--){           // shuffle for organic morphs
+    var j = (Math.random()*(k+1))|0, tmp=pts[k]; pts[k]=pts[j]; pts[j]=tmp;
+  }
+  return pts;
+}
+function sampleWord(word){
+  return sampleShape(function(c,sw,sh){
+    var probe=120;
+    c.font = "900 "+probe+"px 'Source Serif 4', Georgia, serif";
+    var wpx = c.measureText(word).width;
+    var size = Math.min(probe*(sw*.86)/wpx, sh*.46);
+    c.font = "900 "+size+"px 'Source Serif 4', Georgia, serif";
+    c.textAlign="center"; c.textBaseline="middle";
+    c.fillText(word, sw/2, sh/2);
+  }, N);
+}
+function sampleStar(){
+  var R = Math.min(W,H)*.19;
+  var raw = sampleShape(function(c,sw,sh){
+    var cx=sw/2, cy=sh/2, r=R*.42;
+    c.beginPath();
+    for(var k=0;k<10;k++){
+      var rad = k%2===0?R:r, an = -Math.PI/2 + k*Math.PI/5;
+      var px=cx+Math.cos(an)*rad, py=cy+Math.sin(an)*rad;
+      if(k===0)c.moveTo(px,py); else c.lineTo(px,py);
+    }
+    c.closePath(); c.fill();
+  }, N);
+  if(!raw) return null;
+  return raw.map(function(p){ return [p[0]-W/2, p[1]-H/2]; });  // relative, for rotation
+}
+var needTargets=true, settleUntil=0;
+function buildTargets(){
+  ptsChaos   = sampleWord("CHAOS");
+  ptsGestalt = sampleWord("GESTALT");
+  starPts    = sampleStar();
+  return !!(ptsChaos && ptsGestalt && starPts);
+}
+var fontLoads = [
+  document.fonts.load("900 120px 'Source Serif 4'"),
+  document.fonts.load("italic 900 120px 'Source Serif 4'"),
+  document.fonts.load("400 40px 'Bellefair'"),
+  document.fonts.load("300 20px 'Archivo'")
+];
+Promise.race([ Promise.all(fontLoads), new Promise(function(r){ setTimeout(r,2600); }) ])
+  .catch(function(){}).then(function(){ fontsReady=true; });
+
+/* ---------- pointer ---------- */
+var px=-9999, py=-9999;
+addEventListener("pointermove", function(e){ px=e.clientX; py=e.clientY; }, {passive:true});
+addEventListener("pointerdown", function(e){ px=e.clientX; py=e.clientY; }, {passive:true});
+addEventListener("pointerleave", function(){ px=-9999; py=-9999; });
+
+/* ---------- timeline ---------- */
+var SCENES=8, tCur=0, tPrev=0, maxScroll=1;
+function measureScroll(){ maxScroll = Math.max(1, spacer.offsetHeight - innerHeight); }
+measureScroll();
+addEventListener("resize", measureScroll);
+
+var el = {
+  s0: document.getElementById("s0"),
+  s1: document.getElementById("s1"),
+  s2: document.getElementById("s2"),
+  s3: document.getElementById("s3"),
+  s4: document.getElementById("s4"),
+  s5: document.getElementById("s5"),
+  s6: document.getElementById("s6"),
+  cap1: document.getElementById("cap1"),
+  cap2: document.getElementById("cap2"),
+  cap3: document.getElementById("cap3"),
+  w1: document.getElementById("w1"),
+  w2: document.getElementById("w2"),
+  w3: document.getElementById("w3"),
+  wA: document.getElementById("wA"),
+  wB: document.getElementById("wB"),
+  bubble: document.getElementById("bubble"),
+  tag: document.getElementById("tag"),
+  cta: document.getElementById("cta"),
+  foot: document.getElementById("foot"),
+  wipe: document.getElementById("wipe"),
+  raildot: document.getElementById("raildot")
+};
+function show(node,op){
+  node.style.opacity = op;
+  node.style.visibility = op>0.001 ? "visible" : "hidden";
+}
+
+/* rail ticks */
+(function(){
+  var rail=document.getElementById("rail");
+  for(var k=0;k<=SCENES;k++){
+    var tick=document.createElement("div");
+    tick.className="tick";
+    tick.style.top=(k/SCENES*100)+"%";
+    rail.appendChild(tick);
+  }
+})();
+
+/* ---------- per-frame scene choreography ---------- */
+function updateScenes(t){
+  // S0
+  var o0 = 1 - seg(t,.5,.95);
+  show(el.s0,o0);
+  if(o0>0){
+    el.s0.style.transform = "translateY("+(-t*90)+"px)";
+    el.s0.querySelector(".hint").style.opacity = 1 - seg(t,.04,.3);
+  }
+  // S1 captions
+  var oc1 = seg(t,1.35,1.6)*(1-seg(t,1.92,2.12));
+  var oc2 = seg(t,2.5,2.72)*(1-seg(t,2.86,3.04));
+  show(el.s1, Math.max(oc1,oc2));
+  el.cap1.style.opacity=oc1; el.cap2.style.opacity=oc2;
+  // S2 bands
+  var o2 = seg(t,3.02,3.22)*(1-seg(t,3.82,4.0));
+  show(el.s2,o2);
+  if(o2>0){
+    var sh=(t-3.5)*9;
+    var bands=el.s2.children;
+    for(var k=0;k<bands.length;k++){
+      var dir=k%2===0?1:-1;
+      bands[k].style.transform="rotate(-7deg) translateX("+(sh*dir)+"vw)";
+    }
+  }
+  // S3 slam
+  var o3 = (1-seg(t,4.78,5.0));
+  var p1=easeOut(seg(t,4.06,4.26)), p2=easeOut(seg(t,4.24,4.4)), p3=easeOut(seg(t,4.38,4.58));
+  show(el.s3, Math.max(p1*o3,0));
+  if(p1>0){
+    el.w1.style.opacity=p1*o3;
+    el.w1.style.transform="translateX(-6vw) rotate(-2deg) translateY("+((1-p1)*130)+"px) skewX("+((1-p1)*-14)+"deg)";
+    el.w2.style.opacity=p2*o3;
+    el.w2.style.transform="rotate(-2deg) translateY("+((1-p2)*60)+"px)";
+    el.w3.style.opacity=p3*o3;
+    el.w3.style.transform="translateX(6vw) rotate(-2deg) translateY("+((1-p3)*130)+"px) skewX("+((1-p3)*-14)+"deg) scale("+lerp(.92,1,p3)+")";
+  }
+  // S4 quote
+  var o4 = seg(t,5.32,5.58)*(1-seg(t,5.86,6.04));
+  show(el.s4,o4);
+  if(o4>0) el.s4.style.transform="translateY("+((1-seg(t,5.32,5.6))*40)+"px)";
+  // S5 collision
+  var o5 = seg(t,6.04,6.1)*(1-seg(t,7.0,7.06));
+  show(el.s5,o5);
+  if(o5>0){
+    var pa=easeOut(seg(t,6.06,6.5)), pb=easeOut(seg(t,6.14,6.58));
+    el.wA.style.transform="translate(-50%,-58%) rotate(-16deg) translateX("+lerp(-140,-7,pa)+"vw)";
+    el.wB.style.transform="translate(-50%,-42%) rotate(16deg) translateX("+lerp(140,7,pb)+"vw)";
+    el.cap3.style.opacity=seg(t,6.6,6.76);
+  }
+  // S6 finale
+  var o6 = seg(t,7.06,7.18);
+  show(el.s6,o6);
+  if(o6>0){
+    var pb6=RM?seg(t,7.08,7.4):easeBack(seg(t,7.08,7.42));
+    el.bubble.style.opacity=seg(t,7.08,7.22);
+    el.bubble.style.transform="scale("+lerp(.55,1,pb6)+") rotate("+lerp(-5,0,pb6)+"deg)";
+    el.tag.style.opacity=seg(t,7.42,7.56);
+    el.tag.style.letterSpacing=lerp(.6,.32,easeOut(seg(t,7.42,7.62)))+"em";
+    var pc=seg(t,7.56,7.74);
+    el.cta.style.opacity=pc;
+    el.cta.style.transform="translateY("+((1-easeOut(pc))*26)+"px)";
+    el.foot.style.opacity=seg(t,7.68,7.86);
+  }
+  // wipe (two passes: black→white at t≈5.05, white→red at t≈6.95)
+  var wy=140;
+  if(t>=4.92 && t<5.16) wy=lerp(140,0,easeOut(seg(t,4.92,5.14)));
+  else if(t>=5.16 && t<5.46) wy=lerp(0,-140,ease(seg(t,5.16,5.44)));
+  else if(t>=6.82 && t<7.06) wy=lerp(140,0,easeOut(seg(t,6.82,7.04)));
+  else if(t>=7.06 && t<7.3) wy=lerp(0,-140,ease(seg(t,7.06,7.28)));
+  el.wipe.style.transform="rotate(-8deg) translateY("+wy+"%)";
+  // stage background (switches happen while wipe covers)
+  var bg = t<5.14 ? "#0a0a0a" : (t<7.05 ? "#ffffff" : "#e60005");
+  stage.style.background=bg;
+  // rail
+  document.getElementById("rail").style.setProperty("--railc", t<5.14 ? "#ffffff" : "#0a0a0a");
+  el.raildot.style.top=(clamp(t/SCENES,0,1)*100)+"%";
+}
+
+/* ---------- particle physics & render ---------- */
+function updateParticles(t, now, dt){
+  ctx.clearRect(0,0,W,H);
+  var time=now*.001;
+  var light = t>=5.14 && t<7.05;
+  var finale = t>=7.05;
+  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+
+  // global alpha per phase
+  var gA;
+  if(t<1) gA=.9;
+  else if(t<3) gA=.95;
+  else if(t<4) gA=lerp(.95,.4,seg(t,3.0,3.3));
+  else if(t<5) gA=.33;
+  else if(t<6.05) gA=.85;
+  else if(t<7.05) gA=lerp(.3,.1,seg(t,6.1,6.9));
+  else gA=.8*(1-seg(t,7.1,7.6));
+  if(gA<=0.005) return;
+
+  // morph/assembly params
+  var assembleA = seg(t,1.02,1.5);             // into CHAOS
+  var morphAB   = ease(seg(t,2.0,2.5));        // CHAOS -> GESTALT
+  var inWords   = t>=1.02 && t<3.0 && ptsChaos && ptsGestalt;
+  var inStar    = t>=5.14 && t<6.08 && starPts;
+  var starAmt   = seg(t,5.18,5.55)*(1-seg(t,5.9,6.08));
+  var starAng   = RM ? -.15 : time*.12;
+  var cosA=Math.cos(starAng), sinA=Math.sin(starAng);
+  var pal = finale ? PAL_FIN : (light ? PAL_LIGHT : (inWords ? PAL_WORD : PAL_DARK));
+
+  // explosion impulse crossing t=3
+  var boom = (tPrev<3 && t>=3);
+
+  var repel = inWords||inStar ? 70 : 130;
+  var repel2 = repel*repel;
+  var rStr = (inWords||inStar ? .9 : 1.6)*dt;
+  var fr82=Math.pow(.82,dt), fr84=Math.pow(.84,dt), fr9=Math.pow(.9,dt), fr965=Math.pow(.965,dt);
+  var lf07=Math.min(1,.07*dt);
+
+  for(var i2=0;i2<N;i2++){
+    var p=parts[i2];
+
+    if(boom){
+      var bx=p.x-W/2, by=p.y-H/2, bd=Math.hypot(bx,by)||1;
+      var imp=6+Math.random()*9;
+      p.vx+=bx/bd*imp; p.vy+=by/bd*imp;
+    }
+
+    if(inWords){
+      var A=ptsChaos[i2%ptsChaos.length], B=ptsGestalt[i2%ptsGestalt.length];
+      var txp=lerp(A[0],B[0],morphAB), typ=lerp(A[1],B[1],morphAB);
+      // swirl detour mid-morph
+      var det=Math.sin(Math.PI*morphAB)*42*p.sw;
+      txp+=p.jx*det; typ+=p.jy*det;
+      // breathing when settled
+      txp+=Math.sin(time*1.3+p.ph)*1.5; typ+=Math.cos(time*1.1+p.ph)*1.5;
+      var kk=.028*assembleA*dt;
+      p.vx+=(txp-p.x)*kk; p.vy+=(typ-p.y)*kk;
+      p.vx+=Math.sin(p.y*.01+time)*(1-assembleA)*.25*dt;
+      p.vy+=Math.cos(p.x*.01+time)*(1-assembleA)*.25*dt;
+      p.vx*=fr82; p.vy*=fr82;
+    }
+    else if(inStar){
+      var sp=starPts[i2%starPts.length];
+      var rx=sp[0]*cosA - sp[1]*sinA, ry=sp[0]*sinA + sp[1]*cosA;
+      var sx=W/2+rx, sy=H*.36+ry;
+      var ks=.03*starAmt*dt;
+      p.vx+=(sx-p.x)*ks; p.vy+=(sy-p.y)*ks;
+      p.vx*=fr84; p.vy*=fr84;
+    }
+    else if(t>=3 && t<5){
+      // futurist streaks: diagonal during bands, horizontal behind the slam
+      var dirS=(i2%2===0?1:-1);
+      var hor=seg(t,3.8,4.2);
+      var spd=dirS*(MOBILE?7:11);
+      p.vx=lerp(p.vx,spd,lf07);
+      p.vy=lerp(p.vy,lerp(spd*-.12,0,hor),lf07)+p.jy*.5*dt;
+      if(p.x<-30)p.x=W+20; if(p.x>W+30)p.x=-20;
+      if(p.y<-20)p.y=H+10; if(p.y>H+20)p.y=-10;
+    }
+    else if(finale){
+      p.vx+=(W/2-p.x)*.012*dt; p.vy+=(H/2-p.y)*.012*dt;
+      p.vx*=fr9; p.vy*=fr9;
+    }
+    else{
+      // chaos wander (also light dust t 6.05–7.05)
+      var slow = light ? .35 : .5;
+      if(!RM){
+        p.vx+=Math.sin(p.y*.013+time*.9+p.ph)*.28*slow*dt;
+        p.vy+=Math.cos(p.x*.011+time*.8+p.ph)*.28*slow*dt;
+      }
+      p.vx*=fr965; p.vy*=fr965;
+      if(Math.abs(p.vx)+Math.abs(p.vy)<.05){ p.vx+=p.jx*.1; p.vy+=p.jy*.1; }
+      if(p.x<-10)p.x=W+5; if(p.x>W+10)p.x=-5;
+      if(p.y<-10)p.y=H+5; if(p.y>H+10)p.y=-5;
+    }
+
+    // pointer repulsion
+    var dx2=p.x-px, dy2=p.y-py, d2=dx2*dx2+dy2*dy2;
+    if(d2<repel2 && d2>.01){
+      var d=Math.sqrt(d2), f=(1-d/repel)*rStr;
+      p.vx+=dx2/d*f; p.vy+=dy2/d*f;
+    }
+
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+
+    // draw
+    var col=pal[p.ci];
+    ctx.fillStyle=col;
+    var speed=Math.abs(p.vx)+Math.abs(p.vy);
+    ctx.globalAlpha=gA;
+    if(speed>4.5 && !inWords && !inStar){
+      ctx.strokeStyle=col;
+      ctx.lineWidth=p.sz*.7;
+      ctx.beginPath();
+      ctx.moveTo(p.x,p.y);
+      ctx.lineTo(p.x-p.vx*3.2,p.y-p.vy*3.2);
+      ctx.stroke();
+    } else {
+      var s=p.sz*(light?1.25:1);
+      ctx.fillRect(p.x-s/2,p.y-s/2,s,s);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
+/* ---------- main loop ---------- */
+var lastNow=performance.now();
+function frame(now){
+  var dt=clamp((now-lastNow)/16.67,.5,3); lastNow=now;
+  if(W!==innerWidth || H!==innerHeight){
+    sizeCanvas(); measureScroll();
+    needTargets=true; settleUntil=now+200;
+  }
+  if(needTargets && fontsReady && W>=50 && now>settleUntil){
+    try{ if(buildTargets()) needTargets=false; }catch(e){ needTargets=false; }
+  }
+  var target = clamp(scrollY/maxScroll,0,1)*SCENES;
+  tCur = RM ? target : tCur+(target-tCur)*(1-Math.pow(.86,dt));
+  if(Math.abs(target-tCur)<.0005) tCur=target;
+  updateScenes(tCur);
+  updateParticles(tCur, now, dt);
+  tPrev=tCur;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
