@@ -72,6 +72,8 @@ body{margin:0;background:var(--black);color:var(--white);overflow-x:hidden;font-
 #s6 .bubble::after{content:"";position:absolute;top:100%;left:60%;border:16px solid transparent;border-top-color:var(--black);border-left-width:12px;border-right-width:12px}
 #s6 .tag{margin-top:3.4em;font:300 clamp(10px,1.4vw,13px)/1 var(--sans);letter-spacing:.32em;text-indent:.32em;color:var(--black);text-transform:uppercase;will-change:opacity}
 #s6 .cta{margin-top:1.4em;font:italic 600 clamp(30px,4.6vw,54px)/1.2 var(--serif);color:var(--black);will-change:transform,opacity}
+#s6 .mail{margin-top:1.1em;font:400 clamp(13px,1.6vw,16px)/1 var(--sans);letter-spacing:.14em;color:var(--black);text-decoration:none;border-bottom:1px solid var(--black);padding-bottom:5px;pointer-events:auto;opacity:0;transition:color .2s,border-color .2s}
+#s6 .mail:hover{color:var(--white);border-color:var(--white)}
 #s6 .foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:2.4em;font:300 10.5px/1 var(--sans);letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--black);opacity:0}
 #s6 .foot a{color:var(--black);text-decoration:none;border-bottom:1px solid rgba(10,10,10,.5);padding-bottom:3px;pointer-events:auto;transition:color .2s,border-color .2s}
 #s6 .foot a:hover{color:var(--white);border-color:var(--white)}
@@ -95,7 +97,7 @@ body{margin:0;background:var(--black);color:var(--white);overflow-x:hidden;font-
 }
 </style>
 
-<p class="sr">Republic Relations — Agentur für Kampagne. Ein kinetisches Manifest: Aus Chaos wird Gestalt. Haltung, Tempo, Wucht, Präzision. Wille zur Wirkung. »Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.« — Friedrich Nietzsche. Strategie und Kreation: beides, immer. Sprechen wir. <a href="impressum.html">Impressum</a></p>
+<p class="sr">Republic Relations — Agentur für Kampagne. Ein kinetisches Manifest: Aus Chaos wird Gestalt. Haltung, Tempo, Wucht, Präzision. Wille zur Wirkung. »Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.« — Friedrich Nietzsche. Strategie und Kreation: beides, immer. Sprechen wir: <a href="mailto:anfrage@republicrelations.de">anfrage@republicrelations.de</a>. <a href="impressum.html">Impressum</a></p>
 
 <div id="spacer"></div>
 <div id="stage" aria-hidden="true">
@@ -139,6 +141,7 @@ body{margin:0;background:var(--black);color:var(--white);overflow-x:hidden;font-
     <div class="bubble" id="bubble"><p>REPUBLIC<br>RELATIONS</p></div>
     <div class="tag" id="tag">Agentur für Kampagne</div>
     <div class="cta" id="cta">Sprechen wir.</div>
+    <a class="mail" id="mail" href="mailto:anfrage@republicrelations.de">anfrage@republicrelations.de</a>
     <div class="foot" id="foot"><span>© Republic Relations</span><a href="impressum.html">Impressum</a></div>
   </section>
 
@@ -308,6 +311,7 @@ var el = {
   tag: document.getElementById("tag"),
   cta: document.getElementById("cta"),
   foot: document.getElementById("foot"),
+  mail: document.getElementById("mail"),
   wipe: document.getElementById("wipe"),
   raildot: document.getElementById("raildot")
 };
@@ -389,6 +393,7 @@ function updateScenes(t){
     var pc=seg(t,7.56,7.74);
     el.cta.style.opacity=pc;
     el.cta.style.transform="translateY("+((1-easeOut(pc))*26)+"px)";
+    el.mail.style.opacity=seg(t,7.64,7.8);
     el.foot.style.opacity=seg(t,7.68,7.86);
   }
   // wipe (two passes: black→white at t≈5.05, white→red at t≈6.95)
